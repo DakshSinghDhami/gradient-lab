@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%236c63ff'/><stop offset='100%25' stop-color='%23ff6b9d'/></linearGradient></defs><rect width='32' height='32' rx='6' fill='url(%23g)'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gradient Lab — CSS Gradient Generator</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header id="header">
+        <div class="logo">
+          <span class="logo-icon">🎨</span>
+          <span class="logo-text">Gradient Lab</span>
+        </div>
+        <div class="header-actions">
+          <button id="save-preset-btn" class="action-btn" title="Save current gradient as preset">
+            <span>💾</span> Save Preset
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Layout -->
+      <div id="main-layout">
+        <!-- Left: Editor -->
+        <div id="editor-panel">
+          <!-- Gradient Preview (canvas) -->
+          <div id="preview-section">
+            <canvas id="gradient-canvas"></canvas>
+          </div>
+
+          <!-- Mock UI Preview -->
+          <div id="mock-preview-section">
+            <h3 class="section-label">Live Preview</h3>
+            <div id="mock-card">
+              <div id="mock-card-bg"></div>
+              <div class="mock-card-content">
+                <div class="mock-avatar"></div>
+                <div class="mock-lines">
+                  <div class="mock-line mock-line-sm"></div>
+                  <div class="mock-line mock-line-lg"></div>
+                  <div class="mock-line mock-line-md"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CSS Output -->
+          <div id="css-output-section">
+            <div class="section-header">
+              <h3 class="section-label">CSS Output</h3>
+              <button id="copy-css-btn" class="action-btn-sm">📋 Copy</button>
+            </div>
+            <pre id="css-code"><code>background: linear-gradient(135deg, #6c63ff, #ff6b9d);</code></pre>
+          </div>
+        </div>
+
+        <!-- Right: Controls -->
+        <div id="controls-panel">
+          <!-- Gradient Type -->
+          <div class="control-group">
+            <label class="control-label">Gradient Type</label>
+            <div class="type-selector">
+              <button class="type-btn active" data-type="linear">Linear</button>
+              <button class="type-btn" data-type="radial">Radial</button>
+              <button class="type-btn" data-type="conic">Conic</button>
+            </div>
+          </div>
+
+          <!-- Angle Control (for linear) -->
+          <div class="control-group" id="angle-group">
+            <label class="control-label">Angle</label>
+            <div class="angle-control">
+              <div class="angle-dial-container">
+                <canvas id="angle-dial" width="80" height="80"></canvas>
+                <span id="angle-value">135°</span>
+              </div>
+              <input type="range" id="angle-slider" min="0" max="360" value="135" />
+            </div>
+          </div>
+
+          <!-- Color Stops -->
+          <div class="control-group">
+            <div class="section-header">
+              <label class="control-label">Color Stops</label>
+              <button id="add-stop-btn" class="action-btn-sm">+ Add</button>
+            </div>
+            <div id="color-stops-list">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <!-- Preset Gradients -->
+          <div class="control-group">
+            <label class="control-label">Presets</label>
+            <div id="preset-gallery">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+
+          <!-- Saved Presets -->
+          <div class="control-group" id="saved-presets-group">
+            <div class="section-header">
+              <label class="control-label">Saved</label>
+              <button id="clear-saved-btn" class="action-btn-sm danger">Clear</button>
+            </div>
+            <div id="saved-presets-list">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
